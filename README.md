@@ -237,3 +237,32 @@ A special thanks to [u/SandBoxJohn](https://www.reddit.com/user/SandBoxJohn) for
 | GR, YL     | "1"         | Greenbelt                                              |
 | GR, YL     | "2"         | Huntington, Branch Avenue                              |
 | N/A        | "3"         | Center Platform at National Airport, West Falls Church |
+
+
+## CircuitPython 10 / MatrixPortal M4 Update
+
+The original project was written for CircuitPython 6. On current MatrixPortal M4 hardware/software, use CircuitPython 10.x and the current CircuitPython 10.x library bundle.
+
+Required libraries include:
+
+- adafruit_bitmap_font
+- adafruit_display_shapes
+- adafruit_display_text
+- adafruit_esp32spi
+- adafruit_matrixportal
+- adafruit_bus_device
+- adafruit_io
+- adafruit_minimqtt
+- adafruit_requests.mpy
+- adafruit_connection_manager.mpy
+- adafruit_ticks.mpy
+- adafruit_fakerequests.mpy
+
+The original `5x7.bdf` font is still required in `lib/`.
+
+If WMATA HTTPS requests fail even with a valid API key, update the MatrixPortal M4's ESP32 AirLift/NINA firmware to the current Adafruit release. Older ESP32 firmware may fail modern TLS/HTTPS connections.
+
+The display code has also been updated for CircuitPython 10:
+- `displayio.Group(max_size=...)` -> `displayio.Group()`
+- `display.show(...)` -> `display.root_group = ...`
+- removed deprecated `max_glyphs` arguments from `Label`
