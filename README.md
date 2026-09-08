@@ -241,7 +241,23 @@ A special thanks to [u/SandBoxJohn](https://www.reddit.com/user/SandBoxJohn) for
 
 ## CircuitPython 10 / MatrixPortal M4 Update
 
-The original project was written for CircuitPython 6. On current MatrixPortal M4 hardware/software, use CircuitPython 10.x and the current CircuitPython 10.x library bundle.
+The original project was written for CircuitPython 6. The code has been updated and tested on the original Adafruit MatrixPortal M4 using CircuitPython 10.x.
+
+### Install CircuitPython
+
+Download the current CircuitPython 10.x release for the MatrixPortal M4:
+
+https://circuitpython.org/board/matrixportal_m4/
+
+Double-click RESET on the MatrixPortal to enter the bootloader, then copy the CircuitPython `.uf2` file to the `MATRIXBOOT` drive.
+
+### Install Current Libraries
+
+Download the CircuitPython 10.x library bundle:
+
+https://circuitpython.org/libraries
+
+Use the bundle matching the major version of CircuitPython installed on the board. Copy the required libraries into the `lib` folder on `CIRCUITPY`.
 
 Required libraries include:
 
@@ -260,9 +276,25 @@ Required libraries include:
 
 The original `5x7.bdf` font is still required in `lib/`.
 
-If WMATA HTTPS requests fail even with a valid API key, update the MatrixPortal M4's ESP32 AirLift/NINA firmware to the current Adafruit release. Older ESP32 firmware may fail modern TLS/HTTPS connections.
+### Update ESP32 AirLift Firmware If Necessary
 
-The display code has also been updated for CircuitPython 10:
-- `displayio.Group(max_size=...)` -> `displayio.Group()`
-- `display.show(...)` -> `display.root_group = ...`
-- removed deprecated `max_glyphs` arguments from `Label`
+The MatrixPortal M4 uses a separate ESP32 coprocessor for Wi-Fi. Older ESP32/NINA firmware may fail to connect to current HTTPS services even when Wi-Fi credentials and the WMATA API key are correct.
+
+If the display loads but WMATA API requests repeatedly fail, update the ESP32 AirLift/NINA firmware using Adafruit's instructions:
+
+https://learn.adafruit.com/adafruit-matrixportal-m4/updating-esp32-firmware
+
+This requires temporarily installing Adafruit's ESP32 passthrough firmware on the MatrixPortal M4 and flashing the current NINA firmware to the ESP32.
+
+After updating the ESP32, reinstall CircuitPython on the MatrixPortal M4 if necessary.
+
+### CircuitPython 10 Compatibility Changes
+
+The display code has been updated for current CircuitPython APIs:
+
+- `displayio.Group(max_size=...)` is now `displayio.Group()`
+- `display.show(...)` is now `display.root_group = ...`
+- Deprecated `max_glyphs` arguments have been removed from `Label`
+- Text positioning has been adjusted for the current display text library
+
+These changes have been tested on a 64x32 RGB LED matrix with an Adafruit MatrixPortal M4.
